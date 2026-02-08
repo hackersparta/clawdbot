@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  openclaw:
+    image: ghcr.io/phioranex/openclaw-docker:latest
+    container_name: openclaw_agent
+    user: root
+    restart: unless-stopped
+    environment:
+      - HOME=/root
+      - NODE_TLS_REJECT_UNAUTHORIZED=0
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    ports:
+      - "4762:18789"
+    volumes:
+      - ./config:/root/.openclaw
+      - ./workspace:/root/.openclaw/workspace
+    command: gateway

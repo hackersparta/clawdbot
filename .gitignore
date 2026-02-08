@@ -1,0 +1,13 @@
+# OpenClaw sensitive files - DO NOT COMMIT
+config/
+workspace/
+
+# Docker
+.env
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
